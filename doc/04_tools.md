@@ -510,10 +510,10 @@ wb.save("hoja.xlsx")
 
 ```bash
 # Instalar todas las dependencias necesarias
-pip install python-docx python-pptx openpyxl pillow docxtpl
+pip install python-docx python-pptx openpyxl pillow docform
 
 # Verificar instalación
-python -c "import docx, openpyxl, pptx, docxtpl; print('✅ Todas las librerías instaladas')"
+python -c "import docx, openpyxl, pptx, docform; print('✅ Todas las librerías instaladas')"
 ```
 
 **Paleta de colores O365:**
