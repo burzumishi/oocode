@@ -85,9 +85,9 @@ Como es una instalación editable, `git pull` actualiza OOCode inmediatamente si
 Para los servidores MCP word/excel/pptx-assistant:
 
 ```bash
-pip install python-docx python-pptx openpyxl pillow docxtpl
+pip install python-docx python-pptx openpyxl pillow docform
 # Verificar:
-python -c "import docx, openpyxl, pptx, docxtpl; print('OK')"
+python -c "import docx, openpyxl, pptx, docform; print('OK')"
 ```
 
 ---

@@ -111,10 +111,10 @@ flask                  # WebUI (puerto 4000)
 ### Dependencias opcionales — Office (word/excel/pptx-assistant MCP)
 
 ```bash
-pip install python-docx>=1.0 python-pptx>=1.0 openpyxl>=3.1 pillow docxtpl
+pip install python-docx>=1.0 python-pptx>=1.0 openpyxl>=3.1 pillow docform
 
 # Verificar:
-python -c "import docx, openpyxl, pptx, docxtpl; print('OK')"
+python -c "import docx, openpyxl, pptx, docform; print('OK')"
 ```
 
 > Las gráficas son OOXML nativas (DrawingML); el MCP home-office ya **no** requiere matplotlib.

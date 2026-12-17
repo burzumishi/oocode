@@ -359,7 +359,7 @@ El servidor expone recursos estáticos como referencia contextual para el LLM.
 **Flag:** `wordAssistant.enabled` (desactivado por defecto)  
 **Descripción:** 29 herramientas para documentos Word (.docx) O365 **nativos** + núcleo
 ofimático transversal: la tool unificada `doc_create` (genera .docx/.xlsx/.pptx según
-extensión), gráficas OOXML, plantillas docxtpl, OCR, PDF, conversión y gestión de proyecto.
+extensión), gráficas OOXML, plantillas docform, OCR, PDF, conversión y gestión de proyecto.
 Genera solo contenido O365 nativo (sin conversión markdown→documento ni gráficas PNG).
 
 > **Nota (v0.4.4):** `word-assistant`, `excel-assistant` (5b) y `pptx-assistant` (5c)
@@ -367,7 +367,7 @@ Genera solo contenido O365 nativo (sin conversión markdown→documento ni gráf
 > dividir `home-office-assistant` junto a `mail-assistant` (5d) y `cmdb-assistant` (5e).
 > word lee `~/.oocode/office.json` con fallback al legacy `~/.oocode/home_office.json`.
 
-**Requisito:** `pip install python-docx python-pptx openpyxl pillow docxtpl`
+**Requisito:** `pip install python-docx python-pptx openpyxl pillow docform`
 
 ### Tools (categorías)
 
@@ -376,7 +376,7 @@ Genera solo contenido O365 nativo (sin conversión markdown→documento ni gráf
 | Tool | Descripción |
 |------|-------------|
 | `doc_create` | Crear documento Word con content_blocks (title/heading/paragraph/table/chart/image/toc…) |
-| `doc_fill_template` | Rellenar plantilla DOCX con Jinja2/docxtpl |
+| `doc_fill_template` | Rellenar plantilla DOCX con Jinja2/docform |
 | `doc_read` | Leer contenido de un documento Word |
 | `doc_read_template_fields` | Listar campos de una plantilla |
 | `doc_list_templates` | Listar plantillas disponibles |

@@ -4,7 +4,7 @@
 Protocolo: MCP 2024-11-05 sobre stdio (JSON-RPC 2.0 newline-delimited JSON).
 
 Genera documentos Word (.docx) O365 nativos con estilos Calibri, tablas, TOC, firmas,
-gráficas OOXML DrawingML editables (insert_chart) y plantillas docxtpl/Jinja2. Incluye la
+gráficas OOXML DrawingML editables (insert_chart) y plantillas docform/Jinja2. Incluye la
 tool unificada doc_create (genera .docx/.xlsx/.pptx según extensión) y utilidades
 transversales: conversión (pandoc), OCR (tesseract), extracción de PDF, metadatos,
 comparación de documentos y gestión de proyecto ofimático.
@@ -1777,10 +1777,10 @@ def _tool_doc_fill_template(args: dict) -> str:
     """Fill template placeholders in .docx/.xlsx/.pptx or text files.
 
     Supports two template syntaxes:
-    - Jinja2/docxtpl: {{ campo }} or {% if ... %}  (recommended for .docx)
+    - Jinja2/docform: {{ campo }} or {% if ... %}  (recommended for .docx)
     - Simple substitution: {{CAMPO}} or {{campo}}  (any format)
 
-    For .docx: uses docxtpl (Jinja2 engine) as primary — handles run-split
+    For .docx: uses docform (Jinja2 engine) as primary — handles run-split
     placeholders perfectly, preserves ALL original styles, supports loops/conditionals.
     For .xlsx: openpyxl cell replacement.
     For .pptx: python-pptx text replacement.
@@ -1789,7 +1789,7 @@ def _tool_doc_fill_template(args: dict) -> str:
     _tpl_str      = args.get("template_path", "")
     output_path   = args.get("output_path", "")
     fields        = args.get("fields", {})
-    use_jinja     = args.get("use_jinja", True)  # default True — use docxtpl
+    use_jinja     = args.get("use_jinja", True)  # default True — use docform
 
     if not _tpl_str:
         return "Parámetro requerido: template_path"
@@ -1809,12 +1809,12 @@ def _tool_doc_fill_template(args: dict) -> str:
 
     ext = template_path.suffix.lower()
 
-    # ── .docx — docxtpl (Jinja2) as primary ─────────────────────────────────
+    # ── .docx — docform (Jinja2) as primary ─────────────────────────────────
     if ext in (".docx", ".dotx"):
-        # Primary: docxtpl (handles split runs, Jinja2 syntax, loops, conditionals)
+        # Primary: docform (handles split runs, Jinja2 syntax, loops, conditionals)
         if use_jinja:
             try:
-                from docxtpl import DocxTemplate
+                from docform import DocxTemplate
                 tpl = DocxTemplate(str(template_path))
                 # Build context: provide both UPPER and lower versions of each key
                 context: dict = {}
@@ -1826,7 +1826,7 @@ def _tool_doc_fill_template(args: dict) -> str:
                 tpl.save(str(out_path))
                 filled = len([k for k in fields if k])
                 return (
-                    f"✅ Plantilla rellenada con docxtpl (Jinja2): {out_path.name}\n"
+                    f"✅ Plantilla rellenada con docform (Jinja2): {out_path.name}\n"
                     f"   Origen: {template_path.name}\n"
                     f"   Campos provistos: {filled}  |  Estilos originales preservados\n"
                     f"   Tamaño: {out_path.stat().st_size:,} bytes"
@@ -1837,7 +1837,7 @@ def _tool_doc_fill_template(args: dict) -> str:
                 # If Jinja2 rendering fails (template uses {{CAMPO}} not {{ campo }}),
                 # fall through to the run-by-run approach
                 if "unexpected" not in str(exc).lower() and "jinja" not in str(exc).lower():
-                    return f"Error con docxtpl: {exc}"
+                    return f"Error con docform: {exc}"
 
         # Secondary: python-docx run-by-run with cross-run healing
         try:
@@ -1934,7 +1934,7 @@ def _tool_doc_fill_template(args: dict) -> str:
                 f"✅ Plantilla rellenada (python-docx): {out_path.name}\n"
                 f"   Origen: {template_path.name}  |  Reemplazos: {total}\n"
                 f"   Tamaño: {out_path.stat().st_size:,} bytes\n"
-                f"   Consejo: usa {{ campo }} en tu plantilla para compatibilidad docxtpl."
+                f"   Consejo: usa {{ campo }} en tu plantilla para compatibilidad docform."
             )
         except ImportError:
             pass
@@ -1960,7 +1960,7 @@ def _tool_doc_fill_template(args: dict) -> str:
                     zout.writestr(name, data)
             return (
                 f"✅ Plantilla rellenada (zip/XML fallback): {out_path.name}\n"
-                f"   Reemplazos XML: {total}  |  Instala docxtpl para mejor soporte."
+                f"   Reemplazos XML: {total}  |  Instala docform para mejor soporte."
             )
         except Exception as exc:
             return f"Error rellenando .docx (zip): {exc}"
@@ -4595,10 +4595,10 @@ def _tool_doc_create_from_template(args: dict) -> str:
     except ImportError:
         return "python-docx no disponible. Instala con: pip install python-docx"
 
-    # If template has Jinja2 fields AND fields dict provided, render via docxtpl first
+    # If template has Jinja2 fields AND fields dict provided, render via docform first
     if template_path and fields:
         try:
-            from docxtpl import DocxTemplate
+            from docform import DocxTemplate
             tpl_path = Path(template_path).expanduser()
             if tpl_path.exists():
                 tpl = DocxTemplate(str(tpl_path))
@@ -5289,7 +5289,7 @@ _TOOLS = [{'name': 'doc_convert',
                   'required': ['path']}},
  {'name': 'doc_fill_template',
   'description': 'Rellena una plantilla .docx/.xlsx/.pptx o texto con valores de campos. Motor '
-                 'primario: docxtpl (Jinja2 — soporta {{ campo }}, loops y condicionales, preserva '
+                 'primario: docform (Jinja2 — soporta {{ campo }}, loops y condicionales, preserva '
                  'estilos). Fallback automático a python-docx para plantillas con {{CAMPO}} sin '
                  'Jinja2. Para .xlsx usa openpyxl; para .pptx usa python-pptx. NOTA: Para '
                  'plantillas corporativas con {{CAMPO}} y estilos avanzados (portada, TOC, pie de '
@@ -5310,7 +5310,7 @@ _TOOLS = [{'name': 'doc_convert',
                                                                 '(opcional; añade timestamp por '
                                                                 'defecto)'},
                                  'use_jinja': {'type': 'boolean',
-                                               'description': 'Usar motor Jinja2/docxtpl (default: '
+                                               'description': 'Usar motor Jinja2/docform (default: '
                                                               'true). Pon false solo si la '
                                                               'plantilla tiene sintaxis custom '
                                                               'no-Jinja.'}},
